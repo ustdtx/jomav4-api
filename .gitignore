@@ -1,0 +1,9 @@
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+secrets/
+*.env
+.env
+appsettings.*.local.json

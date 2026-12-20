@@ -1,0 +1,32 @@
+@jomav4_api_HostAddress = http://localhost:5000
+@appVersion = 1.0.0
+
+GET {{jomav4_api_HostAddress}}/api/v1/health
+Accept: application/json
+
+###
+
+GET {{jomav4_api_HostAddress}}/api/v1/app-version
+X-App-Version: {{appVersion}}
+Accept: application/json
+
+###
+
+POST {{jomav4_api_HostAddress}}/api/v1/auth/otp
+X-App-Version: {{appVersion}}
+Content-Type: application/json
+
+{
+  "phoneNumber": "+15551234567"
+}
+
+###
+
+POST {{jomav4_api_HostAddress}}/api/v1/auth/verify
+X-App-Version: {{appVersion}}
+Content-Type: application/json
+
+{
+  "phoneNumber": "+15551234567",
+  "code": "123456"
+}
