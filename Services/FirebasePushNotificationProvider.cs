@@ -42,7 +42,9 @@ public sealed class FirebasePushNotificationProvider : IPushNotificationProvider
 
         var message = new Message
         {
-            Fid = token,
+#pragma warning disable CS0618 // Standard FCM registration tokens from getToken() require Token rather than Fid.
+            Token = token,
+#pragma warning restore CS0618
             Notification = new Notification
             {
                 Title = title,
